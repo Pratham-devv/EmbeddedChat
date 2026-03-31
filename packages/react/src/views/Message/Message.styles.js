@@ -5,6 +5,7 @@ export const getMessageStyles = ({ theme }) => {
     main: css`
       display: flex;
       flex-direction: row;
+          flex-wrap: wrap;
       align-items: flex-start;
       padding-top: 0.5rem;
       padding-bottom: 0.25rem;
@@ -165,9 +166,10 @@ export const getMessageHeaderStyles = (theme) => {
     header: css`
       display: flex;
       flex-direction: row;
+      flex-wrap: wrap;       
       flex-grow: 0;
       flex-shrink: 1;
-      min-width: 1px;
+      min-width: 0px;
       margin-top: 0.125rem;
       margin-bottom: 0.125rem;
       gap: 0.125rem;
@@ -180,7 +182,9 @@ export const getMessageHeaderStyles = (theme) => {
       font-weight: 700;
       line-height: 1.25rem;
       white-space: nowrap;
-      flex-shrink: 0;
+      flex-shrink: 1;        
+      overflow: hidden;
+      text-overflow: ellipsis;
     `,
 
     userName: css`
@@ -373,7 +377,8 @@ export const getMessageBodyContainerStyles = () => {
     bodyContainer: css`
       margin-left: 5px;
       position: relative;
-      width: 100%;
+      min-width: 0;
+      flex: 1;
     `,
   };
 
